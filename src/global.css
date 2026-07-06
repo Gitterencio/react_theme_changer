@@ -1,0 +1,17 @@
+/* Reseteo para que el lienzo HTML ocupe toda la pantalla en la Web */
+/* 1. Reseteo y altura máxima para el esqueleto de la página */
+html, body, #root {
+  height: 100%;
+  min-height: 100vh; /* Garantiza que abarque toda la ventana visible */
+  margin: 0;
+  padding: 0;
+  display: flex; 
+  flex-direction: column;
+}
+
+/* 2. LA MAGIA: Forzamos al div oculto de React Native Web a expandirse */
+#root > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

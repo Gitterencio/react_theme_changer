@@ -18,7 +18,9 @@ declare module 'styled-components/native' {
     // Colores de Estado
     error: string;        // Alertas, botones de eliminar
     success: string;  // Confirmaciones   
-     warning: string ;
+    warning: string ;
+    info: string;
+    disabled: string;
   }
 }
 

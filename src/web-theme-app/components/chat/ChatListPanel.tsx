@@ -5,6 +5,7 @@ import { ThemeContext } from '../../theme/ThemeProvider';
 
 // 1. Importas tus componentes globales
 import { GlobalContainer, GlobalTitle, GlobalButton, GlobalButtonText } from '../../theme/ui/GlobalUI';
+import { themeList } from '../../theme/theme';
 
 // 2. MÉTODO A (Herencia): Creas un componente local basado en el global.
 // Aquí tomamos el GlobalButton, pero le agregamos un margen inferior solo para este panel.
@@ -16,22 +17,17 @@ const LocalChatButton = styled(GlobalButton)`
 `;
 
 export default function ChatListPanel() {
-  const { themeMode, setThemeMode } = useContext(ThemeContext);
+  const { themeColor, setThemeColor,themeDark, setThemeDark } = useContext(ThemeContext);
 
   const toggleDarkMode = () => {
-    if (themeMode.includes('red') || themeMode === 'darkRed') {
-      setThemeMode(themeMode === 'darkRed' ? 'red' : 'darkRed');
-    } else {
-      setThemeMode(themeMode === 'dark' ? 'light' : 'dark');
-    }
+    setThemeDark(!themeDark)
   };
-
-  const toggleRedTheme = () => {
-    setThemeMode(themeMode.includes('dark') ? 'darkRed' : 'red');
+  const toggleColorTheme = (color:string) => {
+     setThemeColor(color);
   };
 
   return (
-    <GlobalContainer>
+    <>
       {/* MÉTODO B (Estilo en línea): Usamos el GlobalTitle pero le inyectamos un margen rápido */}
       <GlobalTitle style={{ marginBottom: 24, textAlign: 'center' }}>
         Lista de Chats
@@ -42,9 +38,15 @@ export default function ChatListPanel() {
         <GlobalButtonText>Alternar Modo Oscuro</GlobalButtonText>
       </GlobalButton>
 
-      <LocalChatButton onPress={toggleRedTheme}>
-        <GlobalButtonText>Cambiar a Tema Rojo</GlobalButtonText>
-      </LocalChatButton>
-    </GlobalContainer>
+{Object.keys(themeList).map((themeKey) => (
+  <LocalChatButton 
+    key={themeKey} 
+    onPress={() => toggleColorTheme(themeKey)}
+  >
+    <GlobalButtonText>Cambiar a Tema {themeKey}</GlobalButtonText>
+  </LocalChatButton>
+))}
+     
+    </>
   );
 }

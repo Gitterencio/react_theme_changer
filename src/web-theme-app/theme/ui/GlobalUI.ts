@@ -7,6 +7,7 @@ export const GlobalContainer = styled.View`
   background-color: ${(props) => props.theme.background};
 `;
 
+
 export const GlobalTitle = styled.Text`
   font-size: 20px;
   font-weight: bold;
