@@ -1,0 +1,5 @@
+npm install styled-components
+
+npm install react-native-web
+
+npm install twrnc
